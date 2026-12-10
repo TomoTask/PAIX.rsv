@@ -1145,6 +1145,7 @@
           <li>S／M／Lパーツを「各1部位」の表記にし、選んだあとに部位を選べるようにしました。部位はいただいた一覧のとおりです。</li>
           <li>眉脱毛・鼻毛脱毛を、年齢に関係なく単品2,000円（30分）にしました。脱毛メニューと一緒のときは、オプション（各＋1,000円）で追加できます。</li>
           <li>ヒゲ脱毛 5回パックを追加しました。1回目（お申込み）は24歳以下14,000円／25歳以上16,000円・60分、2回目以降は「ヒゲ脱毛5回パックの方」（0円・30分）からご予約いただきます。</li>
+          <li>全身脱毛②(ヒゲor VIO)は、選んだあとに「ヒゲ」か「VIO」を選べるようにしました。</li>
           <li>オプション（眉・鼻毛）を追加しても、予約の時間は延びません。</li>
           <li>下半身セット(VIO込み)は、そのまま残しています。</li>
         </ul>
@@ -1408,7 +1409,11 @@
           {
             "name": "[24歳以下]　全身脱毛②(ヒゲor VIO)",
             "price": 12000,
-            "duration": 90
+            "duration": 90,
+            "parts": [
+              "ヒゲ",
+              "VIO"
+            ]
           },
           {
             "name": "[24歳以下]　全身脱毛③(ヒゲ無しVIO無し)",
@@ -1433,7 +1438,11 @@
           {
             "name": "[25歳以上]　全身脱毛②(ヒゲor VIO)",
             "price": 15000,
-            "duration": 90
+            "duration": 90,
+            "parts": [
+              "ヒゲ",
+              "VIO"
+            ]
           },
           {
             "name": "[25歳以上]　全身脱毛③(ヒゲ無しVIO無し)",
@@ -1949,7 +1958,7 @@
               ${arrow}
             </div>
             <div class="part-select-wrap" hidden>
-              <label class="part-label">部位を選択</label>
+              <label class="part-label">部位を選択（必須）</label>
               <div class="select-container">
                 <select class="select-input part-select" onchange="selectPart(this)" aria-label="部位を選択"></select>
                 ${arrow}
