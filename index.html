@@ -1144,14 +1144,14 @@
           <li>「VIOのみ」を廃止し、Lパーツの部位に「VIO」を追加しました。</li>
           <li>S／M／Lパーツを「各1部位」の表記にし、選んだあとに部位を選べるようにしました。部位はいただいた一覧のとおりです。</li>
           <li>眉脱毛・鼻毛脱毛を、年齢に関係なく単品2,000円（30分）にしました。脱毛メニューと一緒のときは、オプション（各＋1,000円）で追加できます。</li>
-          <li>ヒゲ脱毛 5回パック（24歳以下14,000円／25歳以上16,000円）を追加しました。</li>
+          <li>ヒゲ脱毛 5回パックを追加しました。1回目（お申込み）は24歳以下14,000円／25歳以上16,000円・60分、2回目以降は「ヒゲ脱毛5回パックの方」（0円・30分）からご予約いただきます。</li>
+          <li>全身脱毛②(ヒゲor VIO)は、選んだあとに「ヒゲ」か「VIO」を選べるようにしました。</li>
+          <li>オプション（眉・鼻毛）を追加しても、予約の時間は延びません。</li>
           <li>下半身セット(VIO込み)は、そのまま残しています。</li>
         </ul>
-        <h3>仮の内容（ご確認ください）</h3>
+        <h3>ご確認ください</h3>
         <ul>
-          <li><span class="tentative">オプションを追加したときの所要時間</span>：追加なし（0分）</li>
-          <li><span class="tentative">5回パックの所要時間</span>：ヒゲ脱毛と同じ30分</li>
-          <li><span class="tentative">5回パックの2回目以降のご予約方法</span>：未設定です</li>
+          <li><span class="tentative">5回パックの1回目</span>：どなたが選んでも60分の枠になります（ご来店が初めてではない方も60分です）。</li>
         </ul>
       </details>
     </div>
@@ -1397,9 +1397,9 @@
             "duration": 30
           },
           {
-            "name": "[24歳以下]　ヒゲ脱毛 5回パック",
+            "name": "[24歳以下]　ヒゲ脱毛 5回パック（1回目）",
             "price": 14000,
-            "duration": 30
+            "duration": 60
           },
           {
             "name": "[24歳以下]　全身脱毛①(ヒゲ＋VIO)",
@@ -1409,7 +1409,11 @@
           {
             "name": "[24歳以下]　全身脱毛②(ヒゲor VIO)",
             "price": 12000,
-            "duration": 90
+            "duration": 90,
+            "parts": [
+              "ヒゲ",
+              "VIO"
+            ]
           },
           {
             "name": "[24歳以下]　全身脱毛③(ヒゲ無しVIO無し)",
@@ -1422,9 +1426,9 @@
             "duration": 30
           },
           {
-            "name": "[25歳以上]　ヒゲ脱毛 5回パック",
+            "name": "[25歳以上]　ヒゲ脱毛 5回パック（1回目）",
             "price": 16000,
-            "duration": 30
+            "duration": 60
           },
           {
             "name": "[25歳以上]　全身脱毛①(ヒゲ＋VIO)",
@@ -1434,12 +1438,21 @@
           {
             "name": "[25歳以上]　全身脱毛②(ヒゲor VIO)",
             "price": 15000,
-            "duration": 90
+            "duration": 90,
+            "parts": [
+              "ヒゲ",
+              "VIO"
+            ]
           },
           {
             "name": "[25歳以上]　全身脱毛③(ヒゲ無しVIO無し)",
             "price": 12000,
             "duration": 90
+          },
+          {
+            "name": "ヒゲ脱毛5回パックの方（2回目以降）",
+            "price": 0,
+            "duration": 30
           }
         ],
         "各パーツ脱毛メニュー": [
@@ -1945,7 +1958,7 @@
               ${arrow}
             </div>
             <div class="part-select-wrap" hidden>
-              <label class="part-label">部位を選択</label>
+              <label class="part-label">部位を選択（必須）</label>
               <div class="select-container">
                 <select class="select-input part-select" onchange="selectPart(this)" aria-label="部位を選択"></select>
                 ${arrow}
