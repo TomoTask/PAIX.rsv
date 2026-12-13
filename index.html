@@ -1083,6 +1083,24 @@
     .option-price { font-family: var(--font-display); font-size: 1.05rem; font-weight: 600; color: var(--gold); white-space: nowrap; }
     .option-hint { font-size: 0.75rem; color: var(--smoke); margin-top: var(--space-sm); }
     .option-hint[hidden] { display: none; }
+    /* v7.3: 年齢の切り替え・部位の早見表 */
+    .age-switch { margin-bottom: var(--space-xl); padding: var(--space-lg); background: var(--gold-muted); border: 1px solid var(--gold-dark); border-radius: var(--radius-lg); position: relative; z-index: 1; }
+    .age-switch-title { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: var(--space-md); display: flex; align-items: center; gap: var(--space-sm); }
+    .age-switch-req { font-size: 0.7rem; font-weight: 700; color: var(--noir); background: var(--gold); border-radius: var(--radius-sm); padding: 1px 6px; }
+    .age-switch-buttons { display: flex; gap: var(--space-sm); }
+    .age-btn { flex: 1; min-height: 52px; padding: var(--space-sm) var(--space-md); background: var(--charcoal); color: var(--platinum); border: 1.5px solid var(--slate); border-radius: var(--radius-lg); font-family: var(--font-body); font-size: 1rem; font-weight: 600; cursor: pointer; transition: all var(--duration-base) var(--ease-in-out); }
+    .age-btn:hover { border-color: var(--gold-dark); }
+    .age-btn.active { background: var(--gold); color: var(--noir); border-color: var(--gold); }
+    .age-btn:focus-visible { outline: 2px solid var(--gold-lighter); outline-offset: 2px; }
+    .age-switch-note { font-size: 0.8rem; color: var(--platinum); margin-top: var(--space-sm); line-height: 1.6; }
+    .select-input:disabled { opacity: 0.5; cursor: not-allowed; }
+    .parts-guide { margin-bottom: var(--space-md); background: var(--charcoal); border: 1px solid var(--slate); border-radius: var(--radius-lg); padding: var(--space-sm) var(--space-md); }
+    .parts-guide summary { cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--gold-light); padding: var(--space-xs) 0; }
+    .parts-guide-row { padding: var(--space-sm) 0; border-top: 1px solid var(--slate); }
+    .parts-guide-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); flex-wrap: wrap; }
+    .parts-guide-name { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+    .parts-guide-price { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--gold); }
+    .parts-guide-parts { font-size: 0.82rem; color: var(--platinum); line-height: 1.7; margin-top: 2px; }
     .confirm-row { gap: var(--space-md); }   /* メニュー名が長いときに見出しと詰まらないように */
 
     @media (max-width: 480px) {
@@ -1110,7 +1128,7 @@
 <body>
   <div class="app">
     <!-- 🧪 テストページの帯 -->
-    <div class="test-banner">テストページ ｜ メニュー変更の確認用です。ここから予約は送信されません。</div>
+    <div class="test-banner">テストページ ｜ 年齢の切り替え・部位の早見表の確認用です。ここから予約は送信されません。</div>
 
     <!-- Header -->
     <header class="header">
@@ -1139,19 +1157,17 @@
     <div class="test-notes">
       <details open>
         <summary>このテストページで確認していただきたい点</summary>
-        <h3>変更した内容</h3>
+        <h3>今回の改善案（12/13）</h3>
         <ul>
-          <li>「VIOのみ」を廃止し、Lパーツの部位に「VIO」を追加しました。</li>
-          <li>S／M／Lパーツを「各1部位」の表記にし、選んだあとに部位を選べるようにしました。部位はいただいた一覧のとおりです。</li>
-          <li>眉脱毛・鼻毛脱毛を、年齢に関係なく単品2,000円（30分）にしました。脱毛メニューと一緒のときは、オプション（各＋1,000円）で追加できます。</li>
-          <li>ヒゲ脱毛 5回パックを追加しました。1回目（お申込み）は24歳以下14,000円／25歳以上16,000円・60分、2回目以降は「ヒゲ脱毛5回パックの方」（0円・30分）からご予約いただきます。</li>
-          <li>全身脱毛②(ヒゲor VIO)は、選んだあとに「ヒゲ」か「VIO」を選べるようにしました。</li>
-          <li>オプション（眉・鼻毛）を追加しても、予約の時間は延びません。</li>
-          <li>下半身セット(VIO込み)は、そのまま残しています。</li>
+          <li>ページの上で「24歳以下／25歳以上」を選ぶと、その年齢の料金だけが表示されます。メニューの選択肢が半分になり、年齢の選び間違いを防げます。</li>
+          <li>年齢を選ぶまで、年齢で料金が変わるメニュー（脱毛メニュー・パーツ脱毛）は選べません。ホワイトニングは、年齢を選ばなくても予約できます。</li>
+          <li>パーツ脱毛に「部位と料金の早見表」を付けました。S・M・Lにどの部位が入るかと料金を、選ぶ前に確認できます。</li>
+          <li>料金表（スプレッドシート）の書き方は、今までと同じです。メニュー名の先頭の [24歳以下] [25歳以上] を読み取って切り替えています。</li>
         </ul>
         <h3>ご確認ください</h3>
         <ul>
-          <li><span class="tentative">5回パックの1回目</span>：どなたが選んでも60分の枠になります（ご来店が初めてではない方も60分です）。</li>
+          <li><span class="tentative">年齢の確認</span>：「24歳以下の方は、ご来店時に年齢の分かるものをご提示ください」のような一文を入れますか。</li>
+          <li><span class="tentative">早見表</span>：最初から開いた状態にしています。閉じた状態（押すと開く）のほうがよければお知らせください。</li>
         </ul>
       </details>
     </div>
@@ -1702,6 +1718,7 @@
       // 🔧 FIX-1: 予約確定の二重送信防止フラグ（新規追加）
       confirmProcessing: false,
       menuData: null,   // 読み込んだメニュー（再描画用）
+      ageBand: null,    // 選んだ年齢の区分（例: '24歳以下'）。未選択は null
       menuIndex: {}     // 選択肢のID → メニュー情報
     };
 
@@ -1921,10 +1938,79 @@
       return escapeHtml(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
+    // 年齢の区分（メニュー名の先頭の [24歳以下] など）。料金表のメニュー名から自動で読み取る
+    function ageTagOf(name) {
+      const m = String(name || '').match(/^\s*\[([^\]]*歳[^\]]*)\]\s*/);
+      return m ? m[1] : '';
+    }
+
+    function stripAgeTag(name) {
+      return String(name || '').replace(/^\s*\[[^\]]*歳[^\]]*\]\s*/, '');
+    }
+
+    function getAgeBands(categories) {
+      const bands = [];
+      Object.values(categories).forEach(items => {
+        (items || []).forEach(m => {
+          const t = ageTagOf(m.name);
+          if (t && !bands.includes(t)) bands.push(t);
+        });
+      });
+      return bands.length >= 2 ? bands : [];   // 区分が2つ以上あるときだけ切り替えを出す
+    }
+
+    function selectAge(band) {
+      if (state.ageBand === band) return;
+      const hadSelection = state.courses.length > 0;
+      state.ageBand = band;
+      state.courses = [];
+      state.slot = null;
+      renderMenus(state.menuData);
+      calcDuration();
+      if (hadSelection) toast('年齢を変更したため、メニューを選び直してください', 'info');
+    }
+
+    // 部位と料金の早見表（部位を選ぶメニューが2つ以上あるカテゴリーに表示）
+    function buildPartsGuide(items, bands, band) {
+      const groups = [];
+      items.filter(m => Array.isArray(m.parts) && m.parts.length > 0).forEach(m => {
+        const tag = bands.length ? ageTagOf(m.name) : '';
+        const label = bands.length ? stripAgeTag(m.name) : m.name;
+        let g = groups.find(x => x.label === label);
+        if (!g) { g = { label, parts: m.parts, prices: [] }; groups.push(g); }
+        g.prices.push({ tag, price: m.price });
+      });
+      if (groups.length < 2) return '';
+
+      const rows = groups.map((g, i) => {
+        const shown = band ? g.prices.filter(p => !p.tag || p.tag === band) : g.prices;
+        const priceText = shown.map(p => `¥${Number(p.price).toLocaleString()}` + (!band && p.tag ? `（${p.tag}）` : '')).join(' ／ ');
+        const same = groups.slice(0, i).find(x => x.parts.join('／') === g.parts.join('／'));
+        const partsText = same ? `「${same.label}」と同じ部位から1つ` : g.parts.join('、');
+        return `
+              <div class="parts-guide-row">
+                <div class="parts-guide-head">
+                  <span class="parts-guide-name">${escapeHtml(g.label)}</span>
+                  <span class="parts-guide-price">${escapeHtml(priceText)}</span>
+                </div>
+                <div class="parts-guide-parts">${escapeHtml(partsText)}</div>
+              </div>`;
+      }).join('');
+
+      return `
+            <details class="parts-guide" open>
+              <summary>部位と料金の早見表</summary>${rows}
+            </details>`;
+    }
+
     function renderMenus(categories) {
       state.menuData = categories;
       state.menuIndex = {};
       let seq = 0;
+
+      const bands = getAgeBands(categories);
+      if (!bands.includes(state.ageBand)) state.ageBand = null;
+      const band = state.ageBand;
 
       const cfg = {
         '脱毛メニュー': { icon: '💎', title: '脱毛メニュー', desc: '' },
@@ -1934,12 +2020,29 @@
 
       const arrow = `<svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>`;
 
+      const ageHtml = bands.length ? `
+          <div class="age-switch" id="ageSwitch">
+            <div class="age-switch-title">ご年齢をお選びください<span class="age-switch-req">必須</span></div>
+            <div class="age-switch-buttons" role="group" aria-label="ご年齢">
+              ${bands.map(b => `<button type="button" class="age-btn${band === b ? ' active' : ''}" aria-pressed="${band === b}" data-band="${escapeAttr(b)}" onclick="selectAge(this.dataset.band)">${escapeHtml(b)}</button>`).join('')}
+            </div>
+            <p class="age-switch-note">年齢によって料金が変わります。選んだ年齢の料金だけを表示します。</p>
+          </div>
+        ` : '';
+
       const mainHtml = Object.entries(categories).filter(([cat]) => cat !== OPTION_CATEGORY).map(([cat, items]) => {
         const c = cfg[cat] || { icon: '📦', title: cat, desc: '' };
-        const opts = items.map(m => {
+        const banded = bands.length > 0 && items.some(m => ageTagOf(m.name));
+        const locked = banded && !band;   // 年齢で料金が変わるカテゴリーは、年齢を選ぶまで選べない
+        const visible = items.filter(m => {
+          const t = bands.length ? ageTagOf(m.name) : '';
+          return !t || t === band;
+        });
+        const opts = locked ? '' : visible.map(m => {
           const id = 'm' + (seq++);
           state.menuIndex[id] = { ...m, category: cat };
-          return `<option value="${id}">${escapeHtml(m.name)} ¥${Number(m.price).toLocaleString()} / ${escapeHtml(m.duration)}分</option>`;
+          const label = bands.length ? stripAgeTag(m.name) : m.name;
+          return `<option value="${id}">${escapeHtml(label)} ¥${Number(m.price).toLocaleString()} / ${escapeHtml(m.duration)}分</option>`;
         }).join('');
 
         return `
@@ -1950,9 +2053,10 @@
               <span class="menu-label-line"></span>
             </div>
             ${c.desc ? `<p class="menu-description">${escapeHtml(c.desc)}</p>` : ''}
+            ${buildPartsGuide(items, bands, band)}
             <div class="select-container">
-              <select class="select-input menu-select" onchange="selectMenu(this)">
-                <option value="">選択してください</option>
+              <select class="select-input menu-select" onchange="selectMenu(this)"${locked ? ' disabled' : ''}>
+                <option value="">${locked ? '先にご年齢をお選びください' : '選択してください'}</option>
                 ${opts}
               </select>
               ${arrow}
@@ -1994,7 +2098,7 @@
           </div>
         ` : '';
 
-      document.getElementById('menuCategories').innerHTML = mainHtml + optionHtml;
+      document.getElementById('menuCategories').innerHTML = ageHtml + mainHtml + optionHtml;
     }
 
     function selectMenu(el) {
@@ -2592,7 +2696,8 @@
       state.weekOffset = 0;
       state.confirmProcessing = false; // 🔧 FIX-1: フラグもリセット
       
-      if (state.menuData) renderMenus(state.menuData);   // 部位の選択・オプションも含めて初期状態に戻す
+      state.ageBand = null;
+      if (state.menuData) renderMenus(state.menuData);   // 年齢・部位の選択・オプションも含めて初期状態に戻す
       document.getElementById('totalDuration').textContent = '0分';
       document.getElementById('totalDuration').classList.add('zero');
       document.getElementById('totalPrice').textContent = '¥0';
