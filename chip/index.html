@@ -1117,7 +1117,7 @@
     .menu-tile-name { display: block; font-size: 0.88rem; line-height: 1.4; }
     .menu-tile-price { display: block; font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--gold); margin-top: 2px; }
     .menu-tile.active .menu-tile-price { color: var(--noir); }
-    .variant-box { margin-bottom: var(--space-md); padding: var(--space-md); border-left: 2px solid var(--gold-dark); background: var(--gold-muted); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+    .variant-box { margin-top: var(--space-md); padding: var(--space-md); border-left: 2px solid var(--gold-dark); background: var(--gold-muted); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
     .variant-box[hidden] { display: none; }
     .variant-title { font-size: 0.85rem; font-weight: 600; color: var(--gold-light); margin-bottom: var(--space-sm); }
     .variant-list { display: flex; flex-direction: column; gap: var(--space-sm); }
@@ -2073,6 +2073,7 @@
               <div class="chips">
                 ${b.parts.map(p => `<button type="button" class="part-chip" aria-pressed="false" data-id="${b.id}" data-part="${escapeAttr(p)}" onclick="pickPart(this)"${locked ? ' disabled' : ''}>${escapeHtml(p)}</button>`).join('')}
               </div>
+              <div class="variant-box" data-base="${b.id}" hidden></div>
             </div>`).join('');
 
       const tileHtml = tiles.length ? `
@@ -2093,7 +2094,6 @@
             <p class="menu-description">${locked ? '先にご年齢をお選びください。' : 'ご希望の部位を押してください。料金と時間が自動で決まります。'}</p>
             <p class="chip-picked" hidden></p>
             ${baseHtml}
-            <div class="variant-box" hidden></div>
             ${tileHtml}
           </div>
         `;
@@ -2164,17 +2164,17 @@
       } else {
         picked.hidden = true;
       }
-      const box = group.querySelector('.variant-box');
+      // セットの選択肢は、選んだ部位のすぐ下（同じ枠の中）に出す
+      group.querySelectorAll('.variant-box').forEach(x => { x.innerHTML = ''; x.hidden = true; });
       const variants = cur && cur.baseId ? (state.menuVariants[cur.baseId] || []) : [];
-      if (variants.length) {
+      const box = variants.length ? group.querySelector(`.variant-box[data-base="${cur.baseId}"]`) : null;
+      if (box) {
         const row = id => {
           const m = state.menuIndex[id];
           return `<button type="button" class="variant-btn${cur.menuId === id ? ' active' : ''}" aria-pressed="${cur.menuId === id}" data-id="${id}" onclick="pickVariant(this)"><span>${escapeHtml(strip(m.name))}（${escapeHtml(cur.part)}）</span><span>¥${Number(m.price).toLocaleString()} / ${escapeHtml(m.duration)}分</span></button>`;
         };
         box.innerHTML = `<div class="variant-title">セットにすることもできます</div><div class="variant-list">${row(cur.baseId)}${variants.map(row).join('')}</div>`;
         box.hidden = false;
-      } else {
-        box.innerHTML = ''; box.hidden = true;
       }
     }
 
