@@ -166,7 +166,8 @@ footer a{color:var(--mute)}
 </head>
 <body>
 
-<div class="topbar"><span class="todo">[キャンペーン名]　[開始日]〜[終了日]</span>　<a href="#campaign">くわしく見る</a></div>
+<!-- キャンペーンがある時だけ出す（hidden を外す） -->
+<div class="topbar" hidden><span class="todo">[キャンペーン名]　[開始日]〜[終了日]</span>　<a href="#campaign">くわしく見る</a></div>
 
 <header class="head">
   <a class="brand" href="#top" aria-label="PAIX トップへ">
@@ -253,7 +254,8 @@ footer a{color:var(--mute)}
   </div>
 </section>
 
-<section id="campaign" class="wrap" style="padding-top:0">
+<!-- キャンペーンがある時だけ出す（hidden を外す） -->
+<section id="campaign" class="wrap" style="padding-top:0" hidden>
   <div class="campaign">
     <div>
       <div class="eyebrow">キャンペーン</div>
@@ -282,7 +284,7 @@ footer a{color:var(--mute)}
   <h2 class="center">ご予約から施術まで</h2>
   <ol class="steps">
     <li><i>1</i><h3>ネットで予約</h3><p>メニューと日時を選ぶだけ。</p></li>
-    <li><i>2</i><h3>前日までにシェービング</h3><p>施術する部分を剃ってご来店ください。</p></li>
+    <li><i>2</i><h3>ご来店前にシェービング</h3><p>施術する部分を剃ってご来店ください。</p></li>
     <li><i>3</i><h3>カウンセリング</h3><p>肌の状態とご希望を伺います。</p></li>
     <li><i>4</i><h3>施術・保湿ケア</h3><p>施術後は保湿でお肌を整えます。</p></li>
   </ol>
@@ -327,7 +329,7 @@ footer a{color:var(--mute)}
       <dl>
         <div><dt>住所</dt><dd>〒901-0221 沖縄県豊見城市座安208-2 SOUTH ZA Ⅰ 304号室</dd></div>
         <div><dt>お車で</dt><dd>名嘉地ICから車で2分</dd></div>
-        <div><dt>営業時間</dt><dd>9:00〜21:00（完全予約制）　定休日：<span class="todo">[定休日]</span></dd></div>
+        <div><dt>営業時間</dt><dd>9:00〜21:00（完全予約制）　定休日：不定休</dd></div>
         <div><dt>駐車場</dt><dd>無料駐車場あり（12番。「P」のマークが目印です）</dd></div>
       </dl>
       <div class="row" style="margin-top:8px">
