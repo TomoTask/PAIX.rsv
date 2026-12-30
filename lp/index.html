@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAIX｜豊見城市のメンズ脱毛サロン＆ホワイトニング</title>
-<meta name="description" content="沖縄県豊見城市座安のメンズ脱毛サロン PAIX。完全予約制・完全個室。はじめてのヒゲ脱毛は1,000円。24時間ネット予約できます。">
+<meta name="description" content="沖縄県豊見城市座安のメンズ脱毛サロン＆ホワイトニング PAIX。完全予約制・完全個室。はじめての方はヒゲ脱毛1,000円、ホワイトニング1,980円。24時間ネット予約できます。">
 <!-- テスト版のため、検索に載せない設定。公開するときに外す -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,6 +75,17 @@ h1{font-size:clamp(27px,7.4vw,44px);line-height:1.45;font-weight:700;letter-spac
 h1 em{font-style:normal;color:var(--accent);font-family:var(--en);font-size:1.25em;font-weight:600}
 .hero p{color:var(--sub)}
 
+/* 2つのサービス（脱毛・ホワイトニング） */
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.service{position:relative;display:block;border-radius:16px;overflow:hidden;color:#fff;text-decoration:none;background:var(--band)}
+.service img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.service div{padding:14px 16px 16px}
+.service .en{display:block;font-size:13px;letter-spacing:.28em;color:var(--accent);line-height:1.4}
+.service h3{font-size:clamp(18px,4.6vw,22px);font-weight:700;line-height:1.5}
+.service p{font-size:13px;color:var(--sub);line-height:1.6}
+.service p b{font-family:var(--en);font-size:1.5em;font-weight:600;color:var(--accent)}
+.service i{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--accent)}
+
 /* こんなお悩みありませんか */
 .worry{max-width:720px}
 .worry ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -86,11 +97,11 @@ h1 em{font-style:normal;color:var(--accent);font-family:var(--en);font-size:1.25
 .worry .after{margin-top:12px;text-align:center;color:var(--sub);font-size:15px}
 
 /* はじめての方へ */
-.first-offer{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;background:var(--card);border:2px solid var(--accent);border-radius:20px;padding:26px 6%;margin-bottom:28px}
-.first-offer div{flex:1 1 260px;min-width:0}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:18px}
+.first-offer{background:var(--card);border:2px solid var(--accent);border-radius:20px;padding:22px 24px}
 .first-offer small{display:block;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.1em}
-.first-offer h3{font-size:20px;font-weight:700}
-.first-offer b{font-family:var(--en);font-size:46px;font-weight:600;line-height:1.1;color:var(--accent)}
+.first-offer h3{font-size:18px;font-weight:700}
+.first-offer b{font-family:var(--en);font-size:42px;font-weight:600;line-height:1.1;color:var(--accent)}
 .first-offer b span{font-family:var(--jp);font-size:14px;color:var(--mute);font-weight:500;margin-left:8px}
 .steps{list-style:none;padding:2px 0 6px}
 .steps li{padding:20px;background:var(--card);border-radius:16px}
@@ -102,7 +113,16 @@ h1 em{font-style:normal;color:var(--accent);font-family:var(--en);font-size:1.25
 .reasons svg{flex:0 0 26px;margin-top:3px}
 .reasons b{display:block;color:#fff;font-size:16px}
 
+/* 2回目以降の方へ */
+.repeat{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;border:1px solid var(--line);border-radius:20px;padding:24px 6%}
+.repeat>div:first-child{flex:1 1 280px;min-width:0}
+.repeat h3{font-size:20px;font-weight:700}
+.repeat p{font-size:15px;color:var(--sub)}
+
 /* メニュー・料金 */
+.kind{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;font-size:20px;font-weight:700}
+.kind .en{font-size:14px;letter-spacing:.24em;color:var(--accent);font-weight:600}
+.kind~.kind{margin-top:34px}
 .price{padding:24px;background:var(--band);border-radius:16px;border:1px solid #5C5C5C}
 .price.first{border:2px solid var(--accent)}
 .price small{display:block;font-size:12px;font-weight:700;color:var(--mute)}
@@ -152,6 +172,14 @@ figcaption{margin-top:6px;font-size:13px;color:var(--sub)}
 footer{background:#141414;padding:44px 5% 26px;display:flex;flex-direction:column;align-items:center;gap:22px;font-size:13px;color:var(--mute)}
 footer img{height:160px;width:auto}
 
+/* 画面の右に常に出るボタン（よくある質問・Instagram） */
+.side{position:fixed;right:0;top:34%;z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:8px;transition:opacity .25s,transform .25s}
+.side.off{opacity:0;transform:translateX(110%);pointer-events:none}
+.side a{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:40px;padding:14px 8px;background:rgba(31,31,31,.94);border:1px solid var(--accent);border-right:0;border-radius:10px 0 0 10px;color:#fff;text-decoration:none;font-size:13px;line-height:1.2}
+.side span{writing-mode:vertical-rl;letter-spacing:.2em}
+.side .ig{padding:11px 8px;background:var(--accent)}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+
 /* パソコン：横に流さず、並べて見せる */
 @media (min-width:900px){
   .grid-d{overflow:visible;flex-wrap:wrap}
@@ -192,7 +220,8 @@ footer img{height:160px;width:auto}
   </a>
   <nav class="nav" aria-label="ページ内メニュー">
     <a href="#first">初めての方へ</a>
-    <a href="#menu">メニュー・料金</a>
+    <a href="#datsumo">脱毛</a>
+    <a href="#whitening">ホワイトニング</a>
     <a href="#faq">よくある質問</a>
     <a href="#access">アクセス</a>
   </nav>
@@ -205,8 +234,8 @@ footer img{height:160px;width:auto}
   <div class="wrap hero">
     <div class="hero-text">
       <div class="pill">豊見城市座安｜完全予約制・完全個室</div>
-      <h1>はじめてのヒゲ脱毛、<br>まずは <em>1,000</em>円 で。</h1>
-      <p>人目を気にせず通える、男性のための個室サロンです。</p>
+      <h1>メンズ脱毛と<br>ホワイトニングの<br>個室サロン。</h1>
+      <p>人目を気にせず通える、男性のためのサロンです。はじめての方は、ヒゲ脱毛 1,000円・ホワイトニング 1,980円から。</p>
       <div class="row">
         <a class="btn btn-main" href="#first" data-track="first_hero">初めての方はこちら</a>
         <a class="btn btn-line" href="https://lin.ee/7YjiJu2" data-track="line_hero">LINEで質問する</a>
@@ -223,30 +252,42 @@ footer img{height:160px;width:auto}
   </div>
 </section>
 
+<section class="wrap" style="padding-bottom:0">
+  <div class="ttl"><span class="en">SERVICE</span><h2>PAIXの2つのメニュー</h2></div>
+  <div class="services">
+    <a class="service" href="#datsumo" data-track="service_datsumo">
+      <img src="img/room.jpg" width="1000" height="667" loading="lazy" alt="脱毛の施術室。グレーの壁と、施術用のベッド。">
+      <div><span class="en">HAIR REMOVAL</span><h3>メンズ脱毛</h3><p>ヒゲ脱毛 初回 <b>¥1,000</b></p><i>料金を見る →</i></div>
+    </a>
+    <a class="service" href="#whitening" data-track="service_whitening">
+      <img src="img/whitening.jpg" width="1000" height="667" loading="lazy" alt="ホワイトニングの部屋。白い室内に、黒いリクライニングチェアと照射の機械。">
+      <div><span class="en">WHITENING</span><h3>ホワイトニング</h3><p>初回 <b>¥1,980</b></p><i>料金を見る →</i></div>
+    </a>
+  </div>
+</section>
+
 <section class="wrap worry">
   <div class="ttl"><span class="en">TROUBLE</span><h2>こんなお悩み、ありませんか</h2></div>
   <ul>
     <li>毎朝のヒゲ剃りが面倒</li>
     <li>夕方になると青ヒゲが気になる</li>
     <li>カミソリ負けで肌が荒れやすい</li>
-    <li>ムダ毛は気になるけれど、人目が気になって通いにくい</li>
+    <li>歯の黄ばみ・くすみが気になる</li>
+    <li>サロンは気になるけれど、人目が気になって通いにくい</li>
   </ul>
   <div class="arrow" aria-hidden="true"></div>
-  <p class="answer">そんな方に、<br><em>PAIXのメンズ脱毛</em></p>
+  <p class="answer">そんな方に、<br><em>PAIXの脱毛とホワイトニング</em></p>
   <p class="after">完全個室・完全予約制。カウンセリングだけのご相談も歓迎です。</p>
 </section>
 
 <section id="first" class="band">
   <div class="wrap">
     <div class="ttl"><span class="en">FIRST VISIT</span><h2>初めての方へ</h2></div>
-    <div class="first-offer">
-      <div>
-        <small>初回限定</small>
-        <h3>ヒゲ脱毛全体（保湿パック付）</h3>
-        <b>¥1,000<span>税込・60分</span></b>
-      </div>
-      <a class="btn btn-main" href="https://paix304.github.io/paixsalon/" data-track="reserve_first">空き状況を見て予約する</a>
+    <div class="offers">
+      <div class="first-offer"><small>脱毛・初回限定</small><h3>ヒゲ脱毛全体（保湿パック付）</h3><b>¥1,000<span>税込・60分</span></b></div>
+      <div class="first-offer"><small>ホワイトニング・初回</small><h3>初回ホワイトニング</h3><b>¥1,980<span>税込・60分</span></b></div>
     </div>
+    <p class="center" style="margin-bottom:28px"><a class="btn btn-main" href="https://paix304.github.io/paixsalon/" data-track="reserve_first">空き状況を見て予約する</a></p>
     <span class="swipe" aria-hidden="true">横にスクロール →</span>
     <ol class="scroller steps grid-d">
       <li><i>01</i><h3>ネットで予約</h3><p>メニューと日時を選ぶだけ。24時間受け付けています。</p></li>
@@ -262,16 +303,31 @@ footer img{height:160px;width:auto}
   </div>
 </section>
 
+<section id="repeat" class="wrap" style="padding-bottom:0">
+  <div class="repeat">
+    <div><h3>2回目以降の方へ</h3><p>ご予約はネットから24時間。メニューと日時を選ぶだけです。ご相談はLINEでもお受けしています。</p></div>
+    <div class="row">
+      <a class="btn btn-main" href="https://paix304.github.io/paixsalon/" data-track="reserve_repeat">ネット予約</a>
+      <a class="btn btn-line" href="https://lin.ee/7YjiJu2" data-track="line_repeat">LINEで相談</a>
+    </div>
+  </div>
+</section>
+
 <section id="menu" class="wrap">
   <div class="ttl"><span class="en">MENU</span><h2>メニュー・料金</h2></div>
+  <h3 class="kind" id="datsumo"><span class="en">HAIR REMOVAL</span>メンズ脱毛</h3>
   <span class="swipe" aria-hidden="true">横にスクロール →</span>
-  <div class="scroller grid-d three" aria-label="メニューと料金">
+  <div class="scroller grid-d three" aria-label="脱毛のメニューと料金">
     <div class="price first"><small>はじめての方</small><h3>ヒゲ脱毛全体</h3><b>¥1,000</b><span>初回限定・保湿パック付・60分</span></div>
     <div class="price"><small>2回目から</small><h3>ヒゲ脱毛全体</h3><b>¥3,500</b><span>24歳以下 ¥3,000・30分</span></div>
     <div class="price"><small>まとめて</small><h3>全身脱毛①（ヒゲ＋VIO）</h3><b>¥18,000</b><span>24歳以下 ¥15,000・120分</span></div>
     <div class="price"><small>気になる所だけ</small><h3>Sパーツ（各1部位）</h3><b>¥2,000</b><span>24歳以下 ¥1,500・30分</span></div>
     <div class="price"><small>顔まわり</small><h3>眉脱毛・鼻毛脱毛</h3><b>¥2,000</b><span>各・30分</span></div>
-    <div class="price"><small>ホワイトニング</small><h3>初回ホワイトニング</h3><b>¥1,980</b><span>初回・60分</span></div>
+  </div>
+  <h3 class="kind" id="whitening"><span class="en">WHITENING</span>ホワイトニング</h3>
+  <div class="scroller grid-d three" aria-label="ホワイトニングのメニューと料金">
+    <div class="price first"><small>はじめての方</small><h3>初回ホワイトニング</h3><b>¥1,980</b><span>初回・60分</span></div>
+    <div class="price" style="display:flex;flex-direction:column;justify-content:center;gap:10px"><h3>2回目以降・そのほかのメニュー</h3><span>料金は予約ページでご確認いただけます。</span><a href="https://paix304.github.io/paixsalon/" data-track="reserve_whitening" style="font-weight:700">予約ページを見る →</a></div>
   </div>
   <p class="center" style="margin-top:20px;font-size:14px"><span class="note">料金は税込・1回あたりです。</span>　<a href="https://paix304.github.io/paixsalon/" data-track="reserve_menu" style="font-weight:700">すべてのメニューを見る</a></p>
 </section>
@@ -336,7 +392,7 @@ footer img{height:160px;width:auto}
 
 <section id="reserve" class="last">
   <div class="wrap">
-    <h2>まずは初回 1,000円 のヒゲ脱毛から。</h2>
+    <h2>はじめての方も、お気軽にどうぞ。</h2>
     <p>ご予約は24時間受け付けています。ご質問はLINEでお気軽にどうぞ。</p>
     <div class="row">
       <a class="btn btn-main" href="https://paix304.github.io/paixsalon/" data-track="reserve_last">空き状況を見て予約する</a>
@@ -351,6 +407,16 @@ footer img{height:160px;width:auto}
   <img src="img/logo-white.png" width="249" height="340" loading="lazy" alt="PAIX MEN'S脱毛サロン&amp;WHITENING Beau Gosse!">
   <span>[プライバシーポリシー：公開前に用意します]</span>
 </footer>
+
+<div class="side" id="side">
+  <a href="#faq" data-track="side_faq">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2E2A4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8"/><path d="M12 16.8h.01"/></svg>
+    <span>よくある質問</span>
+  </a>
+  <a class="ig" href="https://www.instagram.com/paix_1001/" aria-label="Instagramを見る" data-track="side_instagram">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2B2B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>
+  </a>
+</div>
 
 <div class="dock">
   <a class="btn btn-main" href="https://paix304.github.io/paixsalon/" data-track="reserve_dock">ネット予約</a>
@@ -392,6 +458,19 @@ footer img{height:160px;width:auto}
       go((now() + 1) % items.length);
     }, wait);
   });
+})();
+</script>
+<script>
+/* 右のボタンは、よくある質問とInstagramの欄を見ている間は隠す（重なって押しにくくなるため） */
+(function(){
+  var side = document.getElementById('side');
+  if (!side || !('IntersectionObserver' in window)) return;
+  var seen = {};
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ seen[e.target.id] = e.isIntersecting; });
+    side.classList.toggle('off', !!(seen.faq || seen.instagram));
+  }, { rootMargin: '-25% 0px -25% 0px' });
+  ['faq', 'instagram'].forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
 })();
 </script>
 <script async src="https://www.instagram.com/embed.js"></script>
