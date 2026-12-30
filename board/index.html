@@ -16,7 +16,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Yusei+Magic&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
   
   <style>
     /* ============================================
@@ -39,8 +39,8 @@
       --gold-light: #D4B978;
       --gold-lighter: #E5D4A8;
       --gold-dark: #A68B4B;
-      --gold-muted: rgba(201, 169, 98, 0.15);
-      --gold-glow: rgba(201, 169, 98, 0.4);
+      --gold-muted: rgba(242, 226, 164, 0.15);
+      --gold-glow: rgba(242, 226, 164, 0.4);
       
       --rose: #B76E79;
       --rose-muted: rgba(183, 110, 121, 0.15);
@@ -51,13 +51,13 @@
       --gradient-gold: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
       --gradient-gold-shine: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-dark));
       --gradient-dark: linear-gradient(180deg, var(--noir) 0%, var(--charcoal) 100%);
-      --gradient-card: linear-gradient(145deg, rgba(26,26,26,0.9) 0%, rgba(42,42,42,0.9) 100%);
+      --gradient-card: linear-gradient(145deg, rgba(68,68,68,0.9) 0%, rgba(68,68,68,0.9) 100%);
       --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
-      --gradient-mesh: radial-gradient(at 40% 20%, rgba(201,169,98,0.08) 0px, transparent 50%),
+      --gradient-mesh: radial-gradient(at 40% 20%, rgba(242,226,164,0.08) 0px, transparent 50%),
                        radial-gradient(at 80% 0%, rgba(183,110,121,0.05) 0px, transparent 50%),
-                       radial-gradient(at 0% 50%, rgba(201,169,98,0.05) 0px, transparent 50%),
+                       radial-gradient(at 0% 50%, rgba(242,226,164,0.05) 0px, transparent 50%),
                        radial-gradient(at 80% 50%, rgba(78,205,196,0.03) 0px, transparent 50%),
-                       radial-gradient(at 0% 100%, rgba(201,169,98,0.08) 0px, transparent 50%);
+                       radial-gradient(at 0% 100%, rgba(242,226,164,0.08) 0px, transparent 50%);
       
       --font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
       --font-body: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -85,9 +85,9 @@
       --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
       --shadow-lg: 0 8px 24px rgba(0,0,0,0.5);
       --shadow-xl: 0 20px 40px rgba(0,0,0,0.6);
-      --shadow-gold: 0 4px 20px rgba(201, 169, 98, 0.25);
-      --shadow-gold-lg: 0 8px 32px rgba(201, 169, 98, 0.35);
-      --shadow-glow: 0 0 40px rgba(201, 169, 98, 0.3);
+      --shadow-gold: 0 4px 20px rgba(242, 226, 164, 0.25);
+      --shadow-gold-lg: 0 8px 32px rgba(242, 226, 164, 0.35);
+      --shadow-glow: 0 0 40px rgba(242, 226, 164, 0.3);
       --shadow-inner: inset 0 2px 4px rgba(0,0,0,0.3);
       
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -208,10 +208,10 @@
       position: sticky;
       top: 0;
       z-index: var(--z-sticky);
-      background: linear-gradient(180deg, rgba(10,10,10,0.98) 0%, rgba(10,10,10,0.95) 70%, rgba(10,10,10,0.9) 100%);
+      background: linear-gradient(180deg, rgba(46,46,46,0.98) 0%, rgba(46,46,46,0.95) 70%, rgba(46,46,46,0.9) 100%);
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border-bottom: 1px solid rgba(201,169,98,0.15);
+      border-bottom: 1px solid rgba(242,226,164,0.15);
     }
     
     .header-content {
@@ -257,8 +257,8 @@
 
     .trust-section {
       padding: var(--space-lg) 0;
-      background: linear-gradient(180deg, transparent 0%, rgba(201,169,98,0.03) 50%, transparent 100%);
-      border-bottom: 1px solid rgba(201,169,98,0.08);
+      background: linear-gradient(180deg, transparent 0%, rgba(242,226,164,0.03) 50%, transparent 100%);
+      border-bottom: 1px solid rgba(242,226,164,0.08);
       overflow: hidden;
     }
     
@@ -275,8 +275,8 @@
       gap: var(--space-sm);
       white-space: nowrap;
       padding: var(--space-sm) var(--space-md);
-      background: rgba(201,169,98,0.08);
-      border: 1px solid rgba(201,169,98,0.15);
+      background: rgba(242,226,164,0.08);
+      border: 1px solid rgba(242,226,164,0.15);
       border-radius: var(--radius-full);
     }
     
@@ -361,7 +361,7 @@
     }
     
     .progress-step.active .step-dot::before {
-      border-color: rgba(201,169,98,0.3);
+      border-color: rgba(242,226,164,0.3);
       animation: pulse 2s ease-in-out infinite;
     }
     
@@ -400,7 +400,7 @@
       background: var(--gradient-card);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(201,169,98,0.12);
+      border: 1px solid rgba(242,226,164,0.12);
       border-radius: var(--radius-xl);
       padding: var(--space-xl);
       position: relative;
@@ -413,7 +413,7 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(201,169,98,0.4) 30%, rgba(201,169,98,0.6) 50%, rgba(201,169,98,0.4) 70%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(242,226,164,0.4) 30%, rgba(242,226,164,0.6) 50%, rgba(242,226,164,0.4) 70%, transparent 100%);
     }
     
     .card::after {
@@ -426,7 +426,7 @@
     }
     
     .card:hover {
-      border-color: rgba(201,169,98,0.2);
+      border-color: rgba(242,226,164,0.2);
       transform: translateY(-2px);
       box-shadow: var(--shadow-lg);
     }
@@ -442,8 +442,8 @@
     
     .card-icon {
       width: 52px; height: 52px;
-      background: linear-gradient(135deg, var(--gold-muted) 0%, rgba(201,169,98,0.08) 100%);
-      border: 1px solid rgba(201,169,98,0.2);
+      background: linear-gradient(135deg, var(--gold-muted) 0%, rgba(242,226,164,0.08) 100%);
+      border: 1px solid rgba(242,226,164,0.2);
       border-radius: var(--radius-lg);
       display: flex;
       align-items: center;
@@ -520,8 +520,8 @@
     .select-input:focus + .select-arrow { transform: translateY(-50%) rotate(180deg); }
     
     .summary-box {
-      background: linear-gradient(135deg, var(--gold-muted) 0%, rgba(201,169,98,0.08) 100%);
-      border: 1px solid rgba(201,169,98,0.2);
+      background: linear-gradient(135deg, var(--gold-muted) 0%, rgba(242,226,164,0.08) 100%);
+      border: 1px solid rgba(242,226,164,0.2);
       border-radius: var(--radius-lg);
       padding: var(--space-lg);
       margin-top: var(--space-xl);
@@ -532,7 +532,7 @@
     .summary-row { display: flex; justify-content: space-between; align-items: center; padding: var(--space-sm) 0; }
     .summary-row:first-child { padding-top: 0; }
     .summary-row:last-child { padding-bottom: 0; }
-    .summary-row + .summary-row { border-top: 1px solid rgba(201,169,98,0.15); margin-top: var(--space-sm); }
+    .summary-row + .summary-row { border-top: 1px solid rgba(242,226,164,0.15); margin-top: var(--space-sm); }
     .summary-label { font-size: 0.85rem; font-weight: 500; color: var(--silver); }
     .summary-value { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: var(--gold); letter-spacing: 0.02em; }
     .summary-value.price { font-size: 1.6rem; color: var(--gold-light); }
@@ -574,7 +574,7 @@
     .current-period { font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; color: var(--platinum); text-align: center; }
     
     .calendar-container {
-      border: 1px solid rgba(201,169,98,0.15);
+      border: 1px solid rgba(242,226,164,0.15);
       border-radius: var(--radius-lg);
       overflow: hidden;
       background: var(--charcoal);
@@ -665,7 +665,7 @@
       bottom: 0; left: 0; right: 0;
       padding: var(--space-md);
       padding-bottom: max(var(--space-md), env(safe-area-inset-bottom));
-      background: linear-gradient(0deg, rgba(10,10,10,1) 0%, rgba(10,10,10,0.98) 60%, rgba(10,10,10,0.9) 80%, transparent 100%);
+      background: linear-gradient(0deg, rgba(46,46,46,1) 0%, rgba(46,46,46,0.98) 60%, rgba(46,46,46,0.9) 80%, transparent 100%);
       z-index: var(--z-fixed);
     }
     
@@ -724,7 +724,7 @@
     .toast.hiding { animation: toastOut var(--duration-base) var(--ease-in-out) forwards; }
     .toast.success { border-color: rgba(78,205,196,0.3); }
     .toast.error { border-color: rgba(183,110,121,0.3); }
-    .toast.info { border-color: rgba(201,169,98,0.3); }
+    .toast.info { border-color: rgba(242,226,164,0.3); }
     .toast-icon { font-size: 1.3rem; flex-shrink: 0; }
     .toast.success .toast-icon { color: var(--success); }
     .toast.error .toast-icon { color: var(--rose); }
@@ -752,7 +752,7 @@
     
     .modal {
       background: var(--gradient-card);
-      border: 1px solid rgba(201,169,98,0.2);
+      border: 1px solid rgba(242,226,164,0.2);
       border-radius: var(--radius-2xl);
       padding: var(--space-2xl);
       width: 100%;
@@ -766,7 +766,7 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(201,169,98,0.5) 50%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(242,226,164,0.5) 50%, transparent 100%);
     }
     
     .modal-head { text-align: center; margin-bottom: var(--space-xl); }
@@ -775,7 +775,7 @@
       width: 72px; height: 72px;
       margin: 0 auto var(--space-lg);
       background: var(--gold-muted);
-      border: 2px solid rgba(201,169,98,0.3);
+      border: 2px solid rgba(242,226,164,0.3);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -834,7 +834,7 @@
       width: 100%;
       padding: var(--space-md);
       background: transparent;
-      border: 1px solid rgba(201,169,98,0.3);
+      border: 1px solid rgba(242,226,164,0.3);
       border-radius: var(--radius-md);
       color: var(--gold);
       font-family: var(--font-body);
@@ -912,7 +912,7 @@
     .announcement-header-line {
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, rgba(201,169,98,0.4) 0%, transparent 100%);
+      background: linear-gradient(90deg, rgba(242,226,164,0.4) 0%, transparent 100%);
     }
 
     .announcement-list {
@@ -922,8 +922,8 @@
     }
 
     .announcement-item {
-      background: linear-gradient(145deg, rgba(26,26,26,0.95) 0%, rgba(42,42,42,0.95) 100%);
-      border: 1px solid rgba(201,169,98,0.18);
+      background: linear-gradient(145deg, rgba(68,68,68,0.95) 0%, rgba(68,68,68,0.95) 100%);
+      border: 1px solid rgba(242,226,164,0.18);
       border-radius: var(--radius-lg);
       overflow: hidden;
       cursor: pointer;
@@ -936,11 +936,11 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(201,169,98,0.4), transparent);
+      background: linear-gradient(90deg, transparent, rgba(242,226,164,0.4), transparent);
     }
 
     .announcement-item:hover {
-      border-color: rgba(201,169,98,0.35);
+      border-color: rgba(242,226,164,0.35);
     }
 
     .announcement-item-header {
@@ -1003,7 +1003,7 @@
     }
 
     .announcement-item-body-inner {
-      border-top: 1px solid rgba(201,169,98,0.15);
+      border-top: 1px solid rgba(242,226,164,0.15);
       padding-top: var(--space-md);
     }
 
@@ -1162,19 +1162,76 @@
     
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* ============================================
+       LP（グレー×白×淡い黄色・明朝）に合わせた配色
+       ============================================ */
+    :root {
+      --noir: #2E2E2E; --noir-light: #2E2E2E; --charcoal: #444444; --graphite: #3A3A3A;
+      --slate: #6E6E6E; --ash: #8A8A8A; --smoke: #DADADA; --silver: #E8E8E8; --platinum: #FFFFFF;
+      --gold: #F2E2A4; --gold-light: #F2E2A4; --gold-lighter: #FFF3C4; --gold-dark: #CDBE85;
+      --gold-muted: rgba(242, 226, 164, 0.12); --gold-glow: rgba(242, 226, 164, 0.3);
+      --rose: #F5C0C8; --rose-muted: rgba(245, 192, 200, 0.14);
+      --gradient-gold: linear-gradient(135deg, #F2E2A4 0%, #F2E2A4 100%);
+      --gradient-gold-shine: linear-gradient(90deg, #F2E2A4, #F2E2A4);
+      --gradient-dark: linear-gradient(180deg, #4D4D4D 0%, #4D4D4D 100%);
+      --gradient-card: linear-gradient(145deg, #444444 0%, #444444 100%);
+      --gradient-mesh: none;
+      --font-display: 'Cormorant Garamond', 'Shippori Mincho', 'Noto Serif JP', serif;
+      --font-body: 'Shippori Mincho', 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+      --font-accent: 'Cormorant Garamond', 'Shippori Mincho', serif;
+    }
+    body { background: #4D4D4D; font-weight: 500; }
+    .header { background: #2E2E2E; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 0; }
+    .header-content { flex-direction: row; justify-content: center; gap: 14px; padding: 12px var(--space-md); }
+    .header-mark { height: 46px; width: auto; display: block; }
+    .header-brand { display: flex; flex-direction: column; align-items: flex-start; }
+    .logo { font-size: 27px; font-weight: 500; letter-spacing: 0.34em; padding-bottom: 0; line-height: 1.2; }
+    .logo::before, .logo::after { display: none; }
+    .tagline { font-size: 11px; letter-spacing: 0.08em; color: #DADADA; margin: 0; text-transform: none; }
+    .reserve-button, .btn-primary, .btn-secondary { border-radius: 999px; }
+    .reserve-button { color: #2B2B2B; text-transform: none; letter-spacing: 0.08em; }
+    .select-input, .form-input { background-color: #3A3A3A; }
+
+    /* メニュー表：並びと表記はお店のメニュー表のまま、色と書体をLPに合わせる */
+    .board { background: #2E2E2E; color: #FFFFFF; font-family: var(--font-body); border: 1px solid #5C5C5C; border-radius: 16px; }
+    .board-title { font-family: var(--font-display); color: #F2E2A4; font-weight: 600; }
+    .board-tab { background: #444444; color: #FFFFFF; border: 1.5px solid #8A8A8A; border-radius: 999px; font-weight: 700; }
+    .board-tab.active { background: #F2E2A4; color: #2B2B2B; border-color: #F2E2A4; }
+    .board-lead { color: #E8E8E8; }
+    .board-band::before, .board-band::after { background: #F2E2A4; height: 1px; }
+    .board-sec { color: #F2E2A4; }
+    .board-item { background: #444444; color: #FFFFFF; border: 1px solid #6E6E6E; border-radius: 16px; }
+    .board-item:hover, .board-chip:hover, .board-opt:hover:not(:disabled) { border-color: #F2E2A4; }
+    .board-name { font-weight: 700; }
+    .board-sub { color: #DADADA; }
+    .board-price { font-family: var(--font-display); font-size: 1.7rem; font-weight: 600; color: #F2E2A4; line-height: 1.25; }
+    .board-time { color: #DADADA; opacity: 1; }
+    .board-item.active, .board-chip.active, .board-opt.active { background: #F2E2A4; color: #2B2B2B; border-color: #F2E2A4; }
+    .board-item.active .board-price, .board-item.active .board-sub, .board-item.active .board-time { color: #2B2B2B; }
+    .board-divider { border-top: 1px dashed #8A8A8A; }
+    .board-partpick { border: 1.5px solid #F2E2A4; border-radius: 16px; }
+    .board-chip, .board-opt { background: #444444; color: #FFFFFF; border: 1px solid #8A8A8A; }
+    .board-col { border: 1px solid #6E6E6E; border-radius: 16px; background: #383838; }
+    .board-optrow-title .board-sub { color: #DADADA; }
+    .board-note { color: #DADADA; }
+    .board-item:focus-visible, .board-chip:focus-visible, .board-opt:focus-visible, .board-tab:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
     @media (prefers-contrast: high) { :root { --gold: #FFD700; --platinum: #FFFFFF; } }
   </style>
 </head>
 <body>
   <div class="app">
     <!-- 🧪 テストページの帯 -->
-    <div class="test-banner">テストページ（その4）｜ お店のメニュー表の形で選ぶ案の確認用です。ここから予約は送信されません。</div>
+    <div class="test-banner">テストページ（その4）｜ LPのデザイン＋メニュー表の形で選ぶ案の確認用です。ここから予約は送信されません。</div>
 
     <!-- Header -->
     <header class="header">
       <div class="header-content">
-        <h1 class="logo">PAIX</h1>
-        <p class="tagline">Men's Hair Removal & Whitening</p>
+        <img class="header-mark" src="../lp/img/mark-white.png" alt="" width="164" height="192">
+        <div class="header-brand">
+          <h1 class="logo">PAIX</h1>
+          <p class="tagline">MEN'S脱毛サロン &amp; WHITENING</p>
+        </div>
       </div>
     </header>
     
@@ -1208,9 +1265,9 @@
         </ul>
         <h3>ご確認ください</h3>
         <ul>
-          <li><span class="tentative">ページ全体の色</span>：今回はメニューの部分だけを白い紙の形にしています。ページ全体も白黒に変えるかどうか、お聞かせください。</li>
+          <li><span class="tentative">全体のデザイン</span>：LP（グレー・白い文字・淡い黄色・明朝体）に合わせました。メニューは、お店のメニュー表と同じ並び・表記のまま、色だけLPに合わせています。</li>
           <li><span class="tentative">全身脱毛③の表記</span>：メニュー表は「ヒゲ無しorVIO無し」、今の予約ページは「ヒゲ無しVIO無し」です。どちらが正しいでしょうか。</li>
-          <li><span class="tentative">文字の形</span>：メニュー表に近い手書き風の文字にしています。元のデータ（フォント名）が分かれば、合わせられます。</li>
+          <li><span class="tentative">実績の数字</span>：上の「施術実績 3,200+」「リピート率 94%」などは、今の予約ページのままです。LPには載せていないので、そろえるかどうかお聞かせください。</li>
           <li><span class="tentative">見比べ</span>：これまでの案は <a href="../" style="color: var(--gold-light);">その1</a>・<a href="../chip/" style="color: var(--gold-light);">その2</a>・<a href="../tap/" style="color: var(--gold-light);">その3</a> で見られます。</li>
         </ul>
       </details>
