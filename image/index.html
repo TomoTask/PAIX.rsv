@@ -1032,6 +1032,26 @@
     /* ============================================
        🧪 テストページ用の表示
        ============================================ */
+    /* 期間限定キャンペーン */
+    .campaign { margin: 18px auto 4px; padding: 0 14px; max-width: 560px; }
+    .campaign[hidden] { display: none; }
+    .campaign-card { background: #2E2E2E; border: 1.5px solid #F2E2A4; border-radius: 18px; overflow: hidden; }
+    .campaign-img { display: block; width: 100%; height: auto; border: 0; padding: 0; background: none; cursor: pointer; }
+    .campaign-img img { display: block; width: 100%; height: auto; }
+    .campaign-body { padding: 14px 16px 18px; text-align: center; }
+    .campaign-period { font-size: 0.9rem; line-height: 1.7; color: #FFFFFF; margin: 0 0 12px; }
+    .campaign-period b { color: #F2E2A4; font-weight: 700; }
+    .campaign-btn { display: inline-block; min-height: 48px; padding: 12px 28px; border-radius: 999px; border: 0; background: #F2E2A4; color: #2B2B2B; font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0.06em; cursor: pointer; }
+    .campaign-btn:focus-visible, .campaign-img:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+    .board-item.is-campaign { grid-column: 1 / -1; border-color: #F2E2A4; border-width: 2px; }
+    .board-item.is-campaign .board-badge { background: #F2E2A4; color: #2B2B2B; border-color: #F2E2A4; font-weight: 700; }
+    .board-item.is-campaign.active .board-badge { background: #2B2B2B; color: #F2E2A4; border-color: #2B2B2B; }
+    .board-item.is-campaign.flash { animation: campaignFlash 1.2s ease 2; }
+    @keyframes campaignFlash { 50% { box-shadow: 0 0 0 5px rgba(242, 226, 164, 0.55); } }
+    @media (prefers-reduced-motion: reduce) { .board-item.is-campaign.flash { animation: none; } }
+    .campaign-note { margin: 0 0 12px; padding: 10px 14px; border: 1px solid #F2E2A4; border-radius: 12px; font-size: 0.88rem; line-height: 1.7; color: #F2E2A4; text-align: center; }
+    .campaign-note[hidden] { display: none; }
+
     .test-banner {
       background: #B76E79;
       color: #FFFFFF;
@@ -1262,6 +1282,19 @@
         </div>
       </div>
     </header>
+
+    <!-- 期間限定キャンペーン（終了日を過ぎると自動で消える） -->
+    <section class="campaign" id="campaignSection" aria-label="キャンペーンのお知らせ" hidden>
+      <div class="campaign-card">
+        <button type="button" class="campaign-img" onclick="goCampaign()" aria-label="キャンペーンのメニューへ進む">
+          <img id="campaignImage" alt="" width="1080" height="1350">
+        </button>
+        <div class="campaign-body">
+          <p class="campaign-period" id="campaignPeriod"></p>
+          <button type="button" class="campaign-btn" onclick="goCampaign()">キャンペーンで予約する</button>
+        </div>
+      </div>
+    </section>
     
     <!-- Trust Section -->
     <div class="trust-section">
@@ -1362,6 +1395,7 @@
                 <span>残りわずか</span>
               </div>
             </div>
+            <p class="campaign-note" id="campaignNote" hidden>キャンペーンは <b>1月4日（月）〜1月31日（日）</b> のご来店が対象です。<br>それ以外の日は「×」で表示しています。</p>
             <div class="week-navigation">
               <button class="nav-button" id="prevWeekBtn" onclick="changeWeek(-1)" aria-label="前の週へ">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -1509,6 +1543,11 @@
     const TEST_DATA = {
       "menus": {
         "脱毛メニュー": [
+          {
+            "name": "*1月キャンペーン*　ヒゲ脱毛（初回）",
+            "price": 270,
+            "duration": 60
+          },
           {
             "name": "*初回来店*　ヒゲ脱毛全体（保湿パック付）",
             "price": 1000,
@@ -1813,6 +1852,51 @@
       ]
     };
 
+    // ============================================
+    // 期間限定キャンペーン
+    // menuName は料金表のメニュー名と同じにする。start〜end は「来店日」の範囲
+    // ============================================
+    const CAMPAIGN = {
+      menuName: '*1月キャンペーン*　ヒゲ脱毛（初回）',
+      start: '2027-01-04',
+      end: '2027-01-31',
+      image: '../campaign/img/campaign-2027-01.jpg',
+      imageAlt: 'PAIX 2027年1月キャンペーン。2027にちなんで、ヒゲ脱毛 初回 270円。期間は1月4日（月）から1月31日（日）まで。',
+      periodHtml: '<b>1月4日（月）〜1月31日（日）</b> のご来店が対象です。<br>はじめてヒゲ脱毛を受ける方に限ります。'
+    };
+    function campaignEnded() { return formatKey(new Date()) > CAMPAIGN.end; }
+    function isCampaignName(name) { return String(name || '') === CAMPAIGN.menuName; }
+    function campaignSelected() { return state.courses.some(c => isCampaignName(c.name)); }
+    function inCampaignPeriod(key) { return key >= CAMPAIGN.start && key <= CAMPAIGN.end; }
+
+    function initCampaign() {
+      const sec = document.getElementById('campaignSection');
+      if (!sec || campaignEnded()) return;
+      const img = document.getElementById('campaignImage');
+      img.src = CAMPAIGN.image; img.alt = CAMPAIGN.imageAlt;
+      document.getElementById('campaignPeriod').innerHTML = CAMPAIGN.periodHtml;
+      sec.hidden = false;
+    }
+
+    // 画像・ボタンを押したとき：メニューの場所へ移り、キャンペーンの枠を目立たせる
+    function goCampaign() {
+      const tile = document.querySelector('.board-item.is-campaign');
+      if (tile) {
+        tile.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        tile.classList.remove('flash'); void tile.offsetWidth; tile.classList.add('flash');
+        if (!campaignSelected()) imgPick(tile);
+        return;
+      }
+      document.getElementById('menuCategories').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      state.campaignWanted = true;
+      toast('ご年齢を選ぶと、キャンペーンのメニューが選ばれます', 'info', 5000);
+    }
+
+    function syncCampaignNote() {
+      const note = document.getElementById('campaignNote');
+      if (note) note.hidden = !campaignSelected();
+    }
+
     const state = {
       courses: [],
       timeSlots: [],
@@ -1837,6 +1921,7 @@
     document.addEventListener('DOMContentLoaded', init);
 
     async function init() {
+      initCampaign();
       setupListeners();
       await Promise.all([
         loadMenus(),
@@ -2145,6 +2230,9 @@
     const IMENU_FILE = { '24歳以下': 'u24', '25歳以上': 'ippan' };
 
     function renderMenus(categories) {
+      if (campaignEnded()) {
+        categories = Object.fromEntries(Object.entries(categories).map(([k, v]) => [k, (v || []).filter(m => !isCampaignName(m.name))]));
+      }
       state.menuData = categories;
       state.menuIndex = {};
       state.menuVariants = {};
@@ -2211,7 +2299,8 @@
               </div>`;
 
       // メニュー表の画像にないメニュー（初回来店・5回パック・ホワイトニングなど）は、下に枠で並べる
-      const extras = all.filter(x => !onImage[x.id]);
+      const campaignItems = all.filter(x => isCampaignName(x.m.name));
+      const extras = all.filter(x => !onImage[x.id] && !isCampaignName(x.m.name));
       const extraCats = [];
       extras.forEach(x => { if (!extraCats.includes(x.cat)) extraCats.push(x.cat); });
       const tile = x => {
@@ -2233,6 +2322,7 @@
           <div class="board">
             <div class="board-title">MENU</div>
             ${tabs}
+            ${campaignItems.length ? `<div class="board-grid" style="margin-top:14px">${campaignItems.map(tile).join('')}</div>` : ''}
             <p class="imenu-hint">メニュー表の、ご希望のメニューを押してください。<br>もう一度押すと、選択を取り消せます。</p>
             <div class="imenu">
               ${slice('a')}
@@ -2304,6 +2394,15 @@
     }
 
     function refreshImage() {
+      document.querySelectorAll('.board-item[data-id]').forEach(el => {
+        const it = state.menuIndex[el.dataset.id];
+        el.classList.toggle('is-campaign', !!it && isCampaignName(it.name));
+      });
+      if (state.campaignWanted) {
+        const t = document.querySelector('.board-item.is-campaign');
+        if (t) { state.campaignWanted = false; setTimeout(() => goCampaign(), 0); }
+      }
+      syncCampaignNote();
       const board = document.querySelector('.board');
       if (!board) return;
       const bands = getAgeBands(state.menuData);
@@ -2382,6 +2481,15 @@
     }
 
     function refreshBoard() {
+      document.querySelectorAll('.board-item[data-id]').forEach(el => {
+        const it = state.menuIndex[el.dataset.id];
+        el.classList.toggle('is-campaign', !!it && isCampaignName(it.name));
+      });
+      if (state.campaignWanted) {
+        const t = document.querySelector('.board-item.is-campaign');
+        if (t) { state.campaignWanted = false; setTimeout(() => goCampaign(), 0); }
+      }
+      syncCampaignNote();
       const board = document.querySelector('.board');
       if (!board) return;
       const sel = id => state.courses.find(c => c.menuId === id);
@@ -2621,7 +2729,7 @@
           <td class="time-header">${time}</td>
           ${dates.map(d => {
             const key = formatKey(d);
-            const avail = weeklyData[key]?.[time];
+            const avail = weeklyData[key]?.[time] && (!campaignSelected() || inCampaignPeriod(key));
             const sel = state.slot?.date === key && state.slot?.time === time;
             
             let cls = 'slot';
@@ -2707,6 +2815,10 @@
     }
 
     function pickSlot(date, time) {
+      if (campaignSelected() && !inCampaignPeriod(date)) {
+        toast('キャンペーンは 1月4日〜1月31日 のご来店が対象です', 'error', 5000);
+        return;
+      }
       state.slot = { date, time };
       renderCalendar();
       syncProgress();
