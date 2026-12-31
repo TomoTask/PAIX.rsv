@@ -86,7 +86,18 @@ h1 em{font-style:normal;color:var(--accent);font-family:var(--en);font-size:1.25
 .service p b{font-family:var(--en);font-size:1.5em;font-weight:600;color:var(--accent)}
 .service i{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--accent)}
 
-/* こんなお悩みありませんか */
+/* こんなお悩みありませんか：お悩みごとに、合うメニューへ案内する */
+.wcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.wcard{background:var(--band);border:1px solid #5C5C5C;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.wcard img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.wbody{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.wbody ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;flex:1}
+.wbody li{position:relative;padding-left:28px}
+.wbody li::before{content:"";position:absolute;left:2px;top:.75em;width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-60%) rotate(-45deg)}
+.wbody .arrow{margin:18px auto 12px}
+.wbody .answer{margin-bottom:16px}
+
+/* （前の形の名残。使っていない） */
 .worry{max-width:720px;margin:0 auto 30px}
 .worry .q{text-align:center;font-size:18px;font-weight:700;letter-spacing:.06em;margin-bottom:14px}
 .band .worry li,.band .price{background:var(--card)}
@@ -259,34 +270,42 @@ footer img{height:160px;width:auto}
   </div>
 </section>
 
-<section class="wrap">
-  <div class="ttl"><span class="en">SERVICE</span><h2>PAIXの2つのメニュー</h2></div>
-  <div class="services">
-    <a class="service" href="#datsumo" data-track="service_datsumo">
+<section id="trouble" class="wrap">
+  <div class="ttl"><span class="en">TROUBLE</span><h2>こんなお悩み、ありませんか</h2></div>
+  <div class="wcards">
+    <div class="wcard">
       <img src="img/room.jpg" width="1000" height="667" loading="lazy" alt="脱毛の施術室。グレーの壁と、施術用のベッド。">
-      <div><span class="en">HAIR REMOVAL</span><h3>メンズ脱毛</h3><p>ヒゲ脱毛 初回 <b>¥1,000</b></p><i>くわしく見る →</i></div>
-    </a>
-    <a class="service" href="#whitening" data-track="service_whitening">
+      <div class="wbody">
+        <ul>
+          <li>毎朝のヒゲ剃りが面倒</li>
+          <li>夕方になると青ヒゲが気になる</li>
+          <li>カミソリ負けで肌が荒れやすい</li>
+          <li>ムダ毛が気になる</li>
+        </ul>
+        <div class="arrow" aria-hidden="true"></div>
+        <p class="answer">そんな方は、<em>メンズ脱毛</em></p>
+        <a class="btn btn-main" href="#datsumo" data-track="trouble_datsumo">メンズ脱毛を見る</a>
+      </div>
+    </div>
+    <div class="wcard">
       <img src="img/whitening.jpg" width="1000" height="667" loading="lazy" alt="ホワイトニングの部屋。白い室内に、黒いリクライニングチェアと照射の機械。">
-      <div><span class="en">WHITENING</span><h3>ホワイトニング</h3><p>初回 <b>¥1,980</b></p><i>くわしく見る →</i></div>
-    </a>
+      <div class="wbody">
+        <ul>
+          <li>歯の黄ばみ・くすみが気になる</li>
+          <li>コーヒーやタバコによる着色が気になる</li>
+          <li>笑ったときの口元に自信を持ちたい</li>
+        </ul>
+        <div class="arrow" aria-hidden="true"></div>
+        <p class="answer">そんな方は、<em>ホワイトニング</em></p>
+        <a class="btn btn-main" href="#whitening" data-track="trouble_whitening">ホワイトニングを見る</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="datsumo" class="band">
   <div class="wrap">
     <div class="ttl big"><span class="en">HAIR REMOVAL</span><h2>メンズ脱毛</h2></div>
-    <div class="worry">
-      <p class="q">こんなお悩み、ありませんか</p>
-      <ul>
-        <li>毎朝のヒゲ剃りが面倒</li>
-        <li>夕方になると青ヒゲが気になる</li>
-        <li>カミソリ負けで肌が荒れやすい</li>
-        <li>ムダ毛は気になるけれど、人目が気になって通いにくい</li>
-      </ul>
-      <div class="arrow" aria-hidden="true"></div>
-      <p class="answer">そんな方に、<br><em>PAIXのメンズ脱毛</em></p>
-    </div>
     <div class="first-offer one">
       <div><small>初回限定</small><h3>ヒゲ脱毛全体（保湿パック付）</h3><b>¥1,000<span>税込・60分</span></b></div>
       <a class="btn btn-main" href="https://paix304.github.io/paixsalon/" data-track="reserve_datsumo">空き状況を見て予約する</a>
@@ -305,16 +324,6 @@ footer img{height:160px;width:auto}
 
 <section id="whitening" class="wrap">
   <div class="ttl big"><span class="en">WHITENING</span><h2>ホワイトニング</h2></div>
-  <div class="worry">
-    <p class="q">こんなお悩み、ありませんか</p>
-    <ul>
-      <li>歯の黄ばみ・くすみが気になる</li>
-      <li>コーヒーやタバコによる着色が気になる</li>
-      <li>笑ったときの口元に自信を持ちたい</li>
-    </ul>
-    <div class="arrow" aria-hidden="true"></div>
-    <p class="answer">そんな方に、<br><em>PAIXのホワイトニング</em></p>
-  </div>
   <div class="first-offer one">
     <div><small>初回</small><h3>初回ホワイトニング</h3><b>¥1,980<span>税込・60分</span></b></div>
     <a class="btn btn-main" href="https://paix304.github.io/paixsalon/" data-track="reserve_whitening">空き状況を見て予約する</a>
