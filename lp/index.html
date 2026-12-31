@@ -87,7 +87,11 @@ h1 em{font-style:normal;color:var(--accent);font-family:var(--en);font-size:1.25
 .service i{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--accent)}
 
 /* こんなお悩みありませんか */
-.worry{max-width:720px}
+.worry{max-width:720px;margin:0 auto 30px}
+.worry .q{text-align:center;font-size:18px;font-weight:700;letter-spacing:.06em;margin-bottom:14px}
+.band .worry li,.band .price{background:var(--card)}
+.ttl.big h2{font-size:clamp(28px,7vw,38px)}
+.sub-ttl{font-size:16px;font-weight:700;margin:30px 0 8px;padding-left:12px;border-left:3px solid var(--accent)}
 .worry ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
 .worry li{background:var(--band);border:1px solid #5C5C5C;border-radius:12px;padding:12px 18px 12px 46px;position:relative}
 .worry li::before{content:"";position:absolute;left:18px;top:50%;width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-70%) rotate(-45deg)}
@@ -99,6 +103,9 @@ h1 em{font-style:normal;color:var(--accent);font-family:var(--en);font-size:1.25
 /* はじめての方へ */
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:18px}
 .first-offer{background:var(--card);border:2px solid var(--accent);border-radius:20px;padding:22px 24px}
+.first-offer.one{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;max-width:720px;margin:0 auto}
+.first-offer.one>div{flex:1 1 240px;min-width:0}
+
 .first-offer small{display:block;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.1em}
 .first-offer h3{font-size:18px;font-weight:700}
 .first-offer b{font-family:var(--en);font-size:42px;font-weight:600;line-height:1.1;color:var(--accent)}
@@ -252,46 +259,77 @@ footer img{height:160px;width:auto}
   </div>
 </section>
 
-<section class="wrap" style="padding-bottom:0">
+<section class="wrap">
   <div class="ttl"><span class="en">SERVICE</span><h2>PAIXの2つのメニュー</h2></div>
   <div class="services">
     <a class="service" href="#datsumo" data-track="service_datsumo">
       <img src="img/room.jpg" width="1000" height="667" loading="lazy" alt="脱毛の施術室。グレーの壁と、施術用のベッド。">
-      <div><span class="en">HAIR REMOVAL</span><h3>メンズ脱毛</h3><p>ヒゲ脱毛 初回 <b>¥1,000</b></p><i>料金を見る →</i></div>
+      <div><span class="en">HAIR REMOVAL</span><h3>メンズ脱毛</h3><p>ヒゲ脱毛 初回 <b>¥1,000</b></p><i>くわしく見る →</i></div>
     </a>
     <a class="service" href="#whitening" data-track="service_whitening">
       <img src="img/whitening.jpg" width="1000" height="667" loading="lazy" alt="ホワイトニングの部屋。白い室内に、黒いリクライニングチェアと照射の機械。">
-      <div><span class="en">WHITENING</span><h3>ホワイトニング</h3><p>初回 <b>¥1,980</b></p><i>料金を見る →</i></div>
+      <div><span class="en">WHITENING</span><h3>ホワイトニング</h3><p>初回 <b>¥1,980</b></p><i>くわしく見る →</i></div>
     </a>
   </div>
 </section>
 
-<section class="wrap worry">
-  <div class="ttl"><span class="en">TROUBLE</span><h2>こんなお悩み、ありませんか</h2></div>
-  <ul>
-    <li>毎朝のヒゲ剃りが面倒</li>
-    <li>夕方になると青ヒゲが気になる</li>
-    <li>カミソリ負けで肌が荒れやすい</li>
-    <li>歯の黄ばみ・くすみが気になる</li>
-    <li>サロンは気になるけれど、人目が気になって通いにくい</li>
-  </ul>
-  <div class="arrow" aria-hidden="true"></div>
-  <p class="answer">そんな方に、<br><em>PAIXの脱毛とホワイトニング</em></p>
-  <p class="after">完全個室・完全予約制。カウンセリングだけのご相談も歓迎です。</p>
+<section id="datsumo" class="band">
+  <div class="wrap">
+    <div class="ttl big"><span class="en">HAIR REMOVAL</span><h2>メンズ脱毛</h2></div>
+    <div class="worry">
+      <p class="q">こんなお悩み、ありませんか</p>
+      <ul>
+        <li>毎朝のヒゲ剃りが面倒</li>
+        <li>夕方になると青ヒゲが気になる</li>
+        <li>カミソリ負けで肌が荒れやすい</li>
+        <li>ムダ毛は気になるけれど、人目が気になって通いにくい</li>
+      </ul>
+      <div class="arrow" aria-hidden="true"></div>
+      <p class="answer">そんな方に、<br><em>PAIXのメンズ脱毛</em></p>
+    </div>
+    <div class="first-offer one">
+      <div><small>初回限定</small><h3>ヒゲ脱毛全体（保湿パック付）</h3><b>¥1,000<span>税込・60分</span></b></div>
+      <a class="btn btn-main" href="https://paix304.github.io/paixsalon/" data-track="reserve_datsumo">空き状況を見て予約する</a>
+    </div>
+    <p class="sub-ttl">2回目からのメニュー</p>
+    <span class="swipe" aria-hidden="true">横にスクロール →</span>
+    <div class="scroller grid-d" aria-label="脱毛のメニューと料金">
+      <div class="price"><small>ヒゲ</small><h3>ヒゲ脱毛全体</h3><b>¥3,500</b><span>24歳以下 ¥3,000・30分</span></div>
+      <div class="price"><small>まとめて</small><h3>全身脱毛①（ヒゲ＋VIO）</h3><b>¥18,000</b><span>24歳以下 ¥15,000・120分</span></div>
+      <div class="price"><small>気になる所だけ</small><h3>Sパーツ（各1部位）</h3><b>¥2,000</b><span>24歳以下 ¥1,500・30分</span></div>
+      <div class="price"><small>顔まわり</small><h3>眉脱毛・鼻毛脱毛</h3><b>¥2,000</b><span>各・30分</span></div>
+    </div>
+    <p class="center" style="margin-top:18px;font-size:14px"><span class="note">料金は税込・1回あたりです。</span>　<a href="https://paix304.github.io/paixsalon/" data-track="reserve_menu" style="font-weight:700">脱毛のメニューをすべて見る</a></p>
+  </div>
+</section>
+
+<section id="whitening" class="wrap">
+  <div class="ttl big"><span class="en">WHITENING</span><h2>ホワイトニング</h2></div>
+  <div class="worry">
+    <p class="q">こんなお悩み、ありませんか</p>
+    <ul>
+      <li>歯の黄ばみ・くすみが気になる</li>
+      <li>コーヒーやタバコによる着色が気になる</li>
+      <li>笑ったときの口元に自信を持ちたい</li>
+    </ul>
+    <div class="arrow" aria-hidden="true"></div>
+    <p class="answer">そんな方に、<br><em>PAIXのホワイトニング</em></p>
+  </div>
+  <div class="first-offer one">
+    <div><small>初回</small><h3>初回ホワイトニング</h3><b>¥1,980<span>税込・60分</span></b></div>
+    <a class="btn btn-main" href="https://paix304.github.io/paixsalon/" data-track="reserve_whitening">空き状況を見て予約する</a>
+  </div>
+  <p class="center" style="margin-top:18px;font-size:14px"><span class="note">2回目以降の料金は、予約ページでご確認いただけます。</span>　<a href="https://paix304.github.io/paixsalon/" data-track="reserve_whitening_menu" style="font-weight:700">ホワイトニングのメニューを見る</a></p>
 </section>
 
 <section id="first" class="band">
   <div class="wrap">
     <div class="ttl"><span class="en">FIRST VISIT</span><h2>初めての方へ</h2></div>
-    <div class="offers">
-      <div class="first-offer"><small>脱毛・初回限定</small><h3>ヒゲ脱毛全体（保湿パック付）</h3><b>¥1,000<span>税込・60分</span></b></div>
-      <div class="first-offer"><small>ホワイトニング・初回</small><h3>初回ホワイトニング</h3><b>¥1,980<span>税込・60分</span></b></div>
-    </div>
-    <p class="center" style="margin-bottom:28px"><a class="btn btn-main" href="https://paix304.github.io/paixsalon/" data-track="reserve_first">空き状況を見て予約する</a></p>
+    <p class="center" style="margin:-10px 0 24px;color:var(--sub);font-size:15px">脱毛もホワイトニングも、ご予約からの流れは同じです。</p>
     <span class="swipe" aria-hidden="true">横にスクロール →</span>
     <ol class="scroller steps grid-d">
       <li><i>01</i><h3>ネットで予約</h3><p>メニューと日時を選ぶだけ。24時間受け付けています。</p></li>
-      <li><i>02</i><h3>ご来店前にシェービング</h3><p>施術する部分を剃ってご来店ください。</p></li>
+      <li><i>02</i><h3>ご来店前の準備</h3><p>脱毛の方は、施術する部分を剃ってご来店ください。</p></li>
       <li><i>03</i><h3>カウンセリング</h3><p>肌の状態とご希望を伺います。無理な勧誘はありません。</p></li>
       <li><i>04</i><h3>施術・保湿ケア</h3><p>施術後は保湿でお肌を整えます。</p></li>
     </ol>
@@ -303,7 +341,7 @@ footer img{height:160px;width:auto}
   </div>
 </section>
 
-<section id="repeat" class="wrap" style="padding-bottom:0">
+<section id="repeat" class="wrap">
   <div class="repeat">
     <div><h3>2回目以降の方へ</h3><p>ご予約はネットから24時間。メニューと日時を選ぶだけです。ご相談はLINEでもお受けしています。</p></div>
     <div class="row">
@@ -311,25 +349,6 @@ footer img{height:160px;width:auto}
       <a class="btn btn-line" href="https://lin.ee/7YjiJu2" data-track="line_repeat">LINEで相談</a>
     </div>
   </div>
-</section>
-
-<section id="menu" class="wrap">
-  <div class="ttl"><span class="en">MENU</span><h2>メニュー・料金</h2></div>
-  <h3 class="kind" id="datsumo"><span class="en">HAIR REMOVAL</span>メンズ脱毛</h3>
-  <span class="swipe" aria-hidden="true">横にスクロール →</span>
-  <div class="scroller grid-d three" aria-label="脱毛のメニューと料金">
-    <div class="price first"><small>はじめての方</small><h3>ヒゲ脱毛全体</h3><b>¥1,000</b><span>初回限定・保湿パック付・60分</span></div>
-    <div class="price"><small>2回目から</small><h3>ヒゲ脱毛全体</h3><b>¥3,500</b><span>24歳以下 ¥3,000・30分</span></div>
-    <div class="price"><small>まとめて</small><h3>全身脱毛①（ヒゲ＋VIO）</h3><b>¥18,000</b><span>24歳以下 ¥15,000・120分</span></div>
-    <div class="price"><small>気になる所だけ</small><h3>Sパーツ（各1部位）</h3><b>¥2,000</b><span>24歳以下 ¥1,500・30分</span></div>
-    <div class="price"><small>顔まわり</small><h3>眉脱毛・鼻毛脱毛</h3><b>¥2,000</b><span>各・30分</span></div>
-  </div>
-  <h3 class="kind" id="whitening"><span class="en">WHITENING</span>ホワイトニング</h3>
-  <div class="scroller grid-d three" aria-label="ホワイトニングのメニューと料金">
-    <div class="price first"><small>はじめての方</small><h3>初回ホワイトニング</h3><b>¥1,980</b><span>初回・60分</span></div>
-    <div class="price" style="display:flex;flex-direction:column;justify-content:center;gap:10px"><h3>2回目以降・そのほかのメニュー</h3><span>料金は予約ページでご確認いただけます。</span><a href="https://paix304.github.io/paixsalon/" data-track="reserve_whitening" style="font-weight:700">予約ページを見る →</a></div>
-  </div>
-  <p class="center" style="margin-top:20px;font-size:14px"><span class="note">料金は税込・1回あたりです。</span>　<a href="https://paix304.github.io/paixsalon/" data-track="reserve_menu" style="font-weight:700">すべてのメニューを見る</a></p>
 </section>
 
 <section id="voice" class="band">
